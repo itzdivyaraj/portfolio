@@ -64,9 +64,17 @@ select, input[type="text"] { min-height: 44px; border: 1.5px solid var(--line); 
 input[type="text"] { width: 100%; font-size: 1.0625rem; }
 
 /* ---------- the sky ---------- */
-body { background: radial-gradient(1px 1px at 20% 30%, #fff8, #0000), radial-gradient(1px 1px at 70% 60%, #fff6, #0000), radial-gradient(1.5px 1.5px at 45% 80%, #fff8, #0000), var(--bg); background-size: 240px 240px, 310px 310px, 420px 420px, auto; }
+body { background: none; }
 #space { position: fixed; inset: 0; z-index: -1; width: 100%; height: 100lvh; display: none; }
-.gl #space { display: block; }
+.gl #space { display: block; opacity: 0; transition: opacity .5s; }
+.drawn #space { opacity: 1; }
+/* A still picture of the flight, shown while the 3D loads and wherever 3D can't run. */
+body:not(.admin)::before { content: ""; position: fixed; inset: 0; z-index: -2; height: 100lvh; background: url(images/flight.jpg) center / cover; }
+[data-theme="light"] body::before { filter: invert(1) hue-rotate(180deg); }
+@media (max-aspect-ratio: 82/100) { body:not(.admin)::before { background-image: url(images/flight-tall.jpg); } }
+.no3d { max-width: 44ch; margin-top: 16px; font-size: .9375rem; }
+.gl .no3d { display: none; }
+html:not(.gl) [data-fly] { display: none; }
 .gl body { background: none; }
 html { background: var(--bg); }
 
@@ -83,7 +91,8 @@ html { background: var(--bg); }
 /* ---------- hero: the name itself is drawn in the sky ---------- */
 .hero { display: flex; flex-direction: column; justify-content: flex-end; height: 100svh; min-height: 520px; padding: 0 var(--pad) clamp(28px, 6vh, 72px); }
 .hero h1 { font: inherit; }
-.hero-name { display: block; font-weight: 900; font-stretch: 125%; font-size: 12vw; line-height: 1; letter-spacing: -.03em; margin-bottom: 24px; }
+html:not(.gl) .hero h1 { flex: 1; display: flex; flex-direction: column; }
+.hero-name { display: block; font-weight: 900; font-stretch: 125%; font-size: clamp(3rem, 8vw, 8rem); line-height: 1; letter-spacing: -.03em; margin-bottom: auto; padding-top: 104px; }
 .gl .hero-name { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 .hero-line { display: block; max-width: 21ch; font-weight: 650; font-size: clamp(1.5rem, 2.7vw, 2.625rem); line-height: 1.14; letter-spacing: -.02em; text-wrap: balance; }
 .hero .actions { margin-top: clamp(18px, 3vh, 30px); }

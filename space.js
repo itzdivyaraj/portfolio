@@ -6,7 +6,7 @@ window.Space = (function () {
   const gl = canvas && canvas.getContext('webgl2', { antialias: false, alpha: false, powerPreference: 'high-performance' });
   if (!gl) return api;
   const still = matchMedia('(prefers-reduced-motion: reduce)');
-  const hdr = !!(gl.getExtension('EXT_color_buffer_float') || gl.getExtension('EXT_color_buffer_half_float'));
+  let hdr = !!(gl.getExtension('EXT_color_buffer_float') || gl.getExtension('EXT_color_buffer_half_float'));
   gl.getExtension('OES_texture_float_linear');
   const TAU = Math.PI * 2;
 
@@ -284,7 +284,7 @@ window.Space = (function () {
   }
 
   /* ============================================================ render targets */
-  let W = 0, H = 0, quality = Math.min(devicePixelRatio || 1, innerWidth < 720 ? 1.6 : 1.5), targets = null;
+  let msaa = 4, W = 0, H = 0, quality = Math.min(devicePixelRatio || 1, innerWidth < 720 ? 1.6 : 1.5), targets = null;
   function makeTargets() {
     if (targets) { for (const t of targets.tex) gl.deleteTexture(t); for (const f of targets.fb) gl.deleteFramebuffer(f); for (const r of targets.rb) gl.deleteRenderbuffer(r); }
     targets = { tex: [], fb: [], rb: [] }; const inner = hdr ? gl.RGBA16F : gl.RGBA8, type = hdr ? gl.HALF_FLOAT : gl.UNSIGNED_BYTE;
@@ -293,9 +293,11 @@ window.Space = (function () {
     targets.scene = tex(W, H); targets.bent = tex(W, H); targets.mips = []; let w = W, h = H;
     for (let i = 0; i < 6 && Math.min(w, h) > 16; i++) { w = Math.max(1, w >> 1); h = Math.max(1, h >> 1); targets.mips.push(tex(w, h)); }
     const f = gl.createFramebuffer(); gl.bindFramebuffer(gl.FRAMEBUFFER, f); targets.fb.push(f); targets.ms = f;
-    const samples = Math.min(4, gl.getParameter(gl.MAX_SAMPLES));
+    const samples = Math.min(msaa, gl.getParameter(gl.MAX_SAMPLES));
     for (const [fmt, att] of [[inner, gl.COLOR_ATTACHMENT0], [gl.DEPTH_COMPONENT24, gl.DEPTH_ATTACHMENT]]) { const r = gl.createRenderbuffer(); gl.bindRenderbuffer(gl.RENDERBUFFER, r); gl.renderbufferStorageMultisample(gl.RENDERBUFFER, samples, fmt, W, H); gl.framebufferRenderbuffer(gl.FRAMEBUFFER, att, gl.RENDERBUFFER, r); targets.rb.push(r); }
-    gl.bindFramebuffer(gl.FRAMEBUFFER, null);
+    const good = gl.checkFramebufferStatus(gl.FRAMEBUFFER) === gl.FRAMEBUFFER_COMPLETE; gl.bindFramebuffer(gl.FRAMEBUFFER, null);
+    // Some graphics chips can't do the best quality. Step down instead of showing nothing.
+    if (!good && (hdr || msaa)) { if (hdr) hdr = false; else msaa = 0; makeTargets(); }
   }
   let boxW = 0, boxH = 0;
   function size() {
@@ -368,7 +370,7 @@ window.Space = (function () {
           for (const [a, b] of mapLinks) { const h = on.includes(a % 34) || on.includes(b % 34) ? 1 : .2; lines.push(...w(a), .35, .6, 1, h * near, ...w(b), .35, .6, 1, h * near); }
           mapStars.forEach((_, i) => { const h = on.includes(i); dots.push(...w(i), ...(h ? [5, 1.7, .4] : [.7, .95, 1.5]), near * (h ? 1 : .8)); }); }
       }
-      if (s.kind === 'hero' && cam.p[2] > -34 && !free) {
+      if (s.kind === 'hero' && cam.p[2] > -34 && !free && !api.plain) {
         if (wordTall !== tall) drawWord(tall); gl.enable(gl.BLEND); gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA); bindTex(0, wordTex);
         const d = 30, w = tall ? Math.min(wide(d) * .9, high(d) * .55) : Math.min(wide(d) * .925, high(d) * 1.55); use('word', { vp: VP, pos: [0, high(d) * (tall ? .5 : .36), -d], size: [w, w * (tall ? 1400 : 420) / 2048], depth: tall ? 1.1 : 2, layers: 26, sun: SUN, time, tex: 0, fade: clamp((cam.p[2] + 32) / 14) }); gl.bindVertexArray(quadVao); gl.drawArraysInstanced(gl.TRIANGLES, 0, 6, 26);
       }
@@ -442,7 +444,8 @@ window.Space = (function () {
     if (free) fly(dt); else cruise(dt, first);
     if (lastCam && !first) { const v = mul(sub(cam.p, lastCam), 1 / dt); vel = len(v) > 900 ? [0, 0, 0] : mixV(vel, v, 1 - Math.exp(-dt * 8)); } lastCam = cam.p;
     warp = still.matches ? 0 : mix(warp, clamp((len(vel) - (free ? 60 : 14)) / (free ? 90 : 110)), 1 - Math.exp(-dt * 5)); if (still.matches) vel = [0, 0, 0];
-    day = mix(day, document.documentElement.dataset.theme === 'light' ? 1 : 0, first || still.matches ? 1 : 1); scene(dt);
+    day = document.documentElement.dataset.theme === 'light' ? 1 : 0; scene(dt);
+    if (first) document.documentElement.classList.add('drawn');
     // If this device can't keep up, draw fewer pixels rather than fewer frames.
     if (dt < .05) { slow += dt; if (++count === 50) { const ms = slow / 50 * 1000; if (ms > 23 && quality > .6) { quality = Math.max(.6, quality * .8); } slow = count = 0; } }
     if (!still.matches || free) raf = requestAnimationFrame(frame);
@@ -450,7 +453,9 @@ window.Space = (function () {
   const wake = () => { if (!raf) raf = requestAnimationFrame((t) => { last = t - 16; frame(t); }); };
   document.addEventListener('visibilitychange', wake); addEventListener('scroll', wake, { passive: true }); addEventListener('resize', wake);
   new MutationObserver(wake).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
-  canvas.addEventListener('webglcontextlost', (e) => { e.preventDefault(); document.documentElement.classList.remove('gl'); cancelAnimationFrame(raf); raf = -1; });
+  canvas.addEventListener('webglcontextlost', (e) => { e.preventDefault(); document.documentElement.classList.remove('gl', 'drawn'); cancelAnimationFrame(raf); raf = -1; });
+  // The browser took the graphics away and gave them back: start fresh, but never in a loop.
+  canvas.addEventListener('webglcontextrestored', () => { try { if (Date.now() - (+sessionStorage.getItem('restored') || 0) < 60000) return; sessionStorage.setItem('restored', Date.now()); location.reload(); } catch (e) {} });
 
   api.ok = true; api.wake = wake; api.keys = keys; api.steer = steer; api.buttons = buttons;
   api.start = () => { size(); wake(); new ResizeObserver(() => { api.layout(); wake(); }).observe(document.body); };
