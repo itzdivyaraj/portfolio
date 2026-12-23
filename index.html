@@ -1,0 +1,264 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Divya Raj, full stack developer</title>
+<meta name="description" content="Divya Raj builds full stack web apps and AI tools with FastAPI, React and large language models. Try working pieces of the projects right on the page.">
+<meta name="theme-color" content="#05070B">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Divya Raj, full stack developer">
+<meta property="og:description" content="FastAPI, React and large language models. Most projects here have a working piece you can try.">
+<meta property="og:image" content="images/share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:creator" content="@itzdivyaraj">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<script src="theme.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mona+Sans:wdth,wght@75..125,200..900&family=JetBrains+Mono:wght@400;600&display=swap">
+<link rel="stylesheet" href="style.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Person","name":"Divya Raj","jobTitle":"Full stack developer","email":"mailto:divya.1000xdev@gmail.com","sameAs":["https://github.com/itzdivyaraj","https://leetcode.com/u/itzdivyaraj/","https://x.com/itzdivyaraj"]}
+</script>
+</head>
+<body>
+<a class="skip" href="#work">Skip to work</a>
+<canvas id="space" aria-hidden="true"></canvas>
+
+<header class="nav" id="nav">
+  <a class="nav-name" href="#top">Divya Raj</a>
+  <nav aria-label="Main">
+    <a href="#work">Work</a>
+    <a href="#dsa">DSA</a>
+    <a href="#skills">Skills</a>
+    <a href="#resume">Resume</a>
+    <a href="#contact">Contact</a>
+  </nav>
+  <button class="theme" id="theme" type="button" aria-label="Switch to light mode">
+    <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg>
+  </button>
+</header>
+
+<main id="top">
+
+<section class="hero" id="hero">
+  <h1><span class="hero-name">Divya Raj</span> <span class="hero-line">Full stack developer. I build with FastAPI, React and large language models.</span></h1>
+  <div class="actions">
+    <a class="btn solid" href="#work">See the work</a>
+    <button class="btn" data-fly type="button" hidden>Fly the ship</button>
+    <a class="btn" data-resume target="_blank" rel="noopener" hidden>Resume</a>
+  </div>
+</section>
+
+<section id="work" aria-labelledby="workTitle">
+  <h2 class="sr" id="workTitle">Projects</h2>
+  <!-- Pinned projects are built from data.js. -->
+  <div class="projects" id="projects"></div>
+  <noscript><p>The projects need JavaScript to show here. They’re also on <a href="https://github.com/itzdivyaraj">GitHub</a>.</p></noscript>
+
+  <!-- The working demos. Each one moves into the project that names it. -->
+  <div id="demoBin" hidden>
+    <div data-demo="books">
+    <div class="demos">
+      <div class="demo">
+        <h4>One college, many spellings</h4>
+        <p>“DU”, “Delhi Univ.” and “University of Delhi” should all be the same place. Type a college badly and see if it copes.</p>
+        <label class="sr" for="college">College name</label>
+        <input id="college" type="text" value="delhi univ" autocomplete="off" spellcheck="false" maxlength="80">
+        <div class="tries" id="tries"></div>
+        <ol class="matches" id="matches" aria-live="polite"></ol>
+      </div>
+      <div class="demo">
+        <h4>Stopping a flood of messages</h4>
+        <p>The app uses a sliding window to limit logins and messages. This one allows 5 every 10 seconds. Tap quickly to hit the limit.</p>
+        <div class="limiter">
+          <button class="btn solid" id="send" type="button">Send message</button>
+          <output id="sendOut" aria-live="polite">Ready</output>
+        </div>
+        <div class="window" id="window" aria-hidden="true"></div>
+        <div class="window-ends" aria-hidden="true"><span>10 seconds ago</span><span>now</span></div>
+      </div>
+    </div>
+    </div>
+    <div data-demo="tracker">
+    <div class="demo tracker">
+      <p class="hours" aria-live="polite"><strong id="hours">4.5h</strong> of 24h today</p>
+      <div class="day" id="day" aria-hidden="true"></div>
+      <div class="tracker-row">
+        <button class="btn solid" id="plus" type="button">+30 mins</button>
+        <button class="btn" id="minus" type="button">−30 mins</button>
+        <label>Step <select id="step"></select></label>
+      </div>
+    </div>
+    </div>
+    <div data-demo="cafe">
+    <div class="cafe-demo">
+      <form class="demo config" id="config">
+        <label for="cafeName">Business name</label>
+        <input id="cafeName" type="text" value="Aurelia" maxlength="18" autocomplete="off">
+        <fieldset><legend>Accent colour</legend>
+          <div class="swatches" id="swatches"></div>
+        </fieldset>
+        <fieldset><legend>Sections</legend>
+          <label class="check"><input type="checkbox" data-sec="menu" checked> Menu</label>
+          <label class="check"><input type="checkbox" data-sec="offer" checked> Special offer</label>
+          <label class="check"><input type="checkbox" data-sec="visit" checked> Contact</label>
+        </fieldset>
+      </form>
+      <div class="cafe" id="cafe" aria-label="Preview of the café website">
+        <div class="cafe-hero">
+          <div class="cafe-nav"><b data-name>Aurelia</b><span class="cafe-cta">Book a table</span></div>
+          <p class="cafe-title">Good coffee. Great food. Even better moments.</p>
+        </div>
+        <div class="cafe-sec" data-show="menu"><p>Menu</p><ul><li>Flat white</li><li>Sourdough tartine</li><li>Basque cheesecake</li></ul></div>
+        <div class="cafe-sec tint" data-show="offer"><p>Weekend brunch at <span data-name>Aurelia</span></p></div>
+        <div class="cafe-sec" data-show="visit"><p>Visit us</p><span>Open daily, 8:00 AM to 10:30 PM</span></div>
+      </div>
+    </div>
+    </div>
+    <div data-demo="lectures">
+      <figure class="demo drop">
+        <figcaption>Students finishing each lecture <span>Sample data</span></figcaption>
+        <div id="drop"></div>
+        <p id="dropNote"></p>
+      </figure>
+    </div>
+  </div>
+
+</section>
+
+<!-- Filled from data.js, plus any GitHub repo tagged "portfolio" -->
+<section class="stop left" id="moreBlock" hidden>
+  <div class="panel">
+    <h2>More projects</h2>
+    <div class="more" id="more"></div>
+  </div>
+</section>
+
+<section class="stop right" id="github">
+  <div class="panel">
+    <div class="gh-head">
+      <h2>Top repositories</h2>
+      <p id="ghState"></p>
+    </div>
+    <ul class="top-repos" id="topRepos"></ul>
+    <button class="btn" id="allRepos" type="button" aria-expanded="false" aria-controls="repos">Show all repositories</button>
+    <ul id="repos" hidden></ul>
+  </div>
+</section>
+
+<section class="dsa" id="dsa">
+  <div class="view">
+    <h2><span id="lcTotal">129</span> problems solved, mostly in C++</h2>
+    <p>Every asteroid out here is a LeetCode problem. The bigger the rock, the harder it was.</p>
+    <p class="legend" id="legend"></p>
+    <div class="actions">
+      <button class="btn solid" data-fly type="button" hidden>Shoot the asteroids</button>
+      <a class="btn" href="https://leetcode.com/u/itzdivyaraj/" target="_blank" rel="noopener">See the profile</a>
+    </div>
+  </div>
+  <div class="wide-panel">
+    <div class="dsa-grid">
+      <div>
+        <h3 class="sub">Most practised topics</h3>
+        <div class="topics" id="topics"></div>
+        <p class="note" id="lcNote"></p>
+      </div>
+      <div>
+        <h3 class="sub">Reversing a linked list, one line at a time</h3>
+        <div class="ll">
+          <svg id="ll" viewBox="0 0 560 150" role="img" aria-label="Five linked nodes whose arrows flip direction as the code runs"></svg>
+          <pre id="code" tabindex="0" aria-label="C++ code"></pre>
+          <div class="ll-row">
+            <button class="btn solid" id="llStep" type="button">Run next line</button>
+            <button class="btn" id="llPlay" type="button">Play</button>
+            <button class="btn" id="llReset" type="button">Reset</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="skills" id="skills">
+  <div class="view short">
+    <h2>What I know, and where I used it</h2>
+    <p>Pick a skill to light up its stars and see the projects behind it.</p>
+  </div>
+  <div class="wide-panel">
+  <div class="skills-grid">
+    <div id="skillGroups"></div>
+    <div class="proof" id="proof" aria-live="polite"></div>
+  </div>
+  <div class="learning">
+    <h3 class="sub">Learning now</h3>
+    <ul id="learning"></ul>
+  </div>
+
+  <h2 class="path-title">How it’s going</h2>
+  <ol class="path" id="path"></ol>
+  </div>
+</section>
+
+<section class="stop resume" id="resume">
+  <div class="wide-panel">
+    <div class="resume-grid">
+      <div>
+        <h2>Resume</h2>
+        <p class="lead" id="resumeSummary"></p>
+        <div class="actions">
+          <a class="btn solid" data-resume target="_blank" rel="noopener" hidden>Open the PDF</a>
+          <a class="btn" data-resume download hidden>Download</a>
+        </div>
+      </div>
+      <div>
+        <h3 class="sub">Education</h3>
+        <ul id="education"></ul>
+        <h3 class="sub">Certificates</h3>
+        <ul id="certs"></ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="contact" id="contact">
+  <div class="view">
+    <h2>Have something to build? Write to me.</h2>
+    <a class="mail" href="mailto:divya.1000xdev@gmail.com">divya.1000xdev<wbr>@gmail.com</a>
+    <div class="actions">
+      <button class="btn solid" id="copy" type="button">Copy email</button>
+      <a class="btn" href="https://github.com/itzdivyaraj" target="_blank" rel="me noopener">GitHub</a>
+      <a class="btn" href="https://leetcode.com/u/itzdivyaraj/" target="_blank" rel="me noopener">LeetCode</a>
+      <a class="btn" href="https://x.com/itzdivyaraj" target="_blank" rel="me noopener">X</a>
+      <a class="btn" data-resume target="_blank" rel="noopener" hidden>Resume</a>
+    </div>
+  </div>
+</section>
+</main>
+
+<!-- Shown only while the visitor is flying the ship -->
+<div id="flight" role="application" aria-label="Fly the ship" tabindex="-1" hidden>
+  <div id="marks" aria-hidden="true"></div>
+  <i class="aim" aria-hidden="true"></i>
+  <div class="f-top">
+    <button class="btn solid" id="land" type="button">Back to the site</button>
+    <p id="score" aria-live="polite"></p>
+  </div>
+  <p class="f-help" id="flyHelp"></p>
+  <button class="btn solid" id="visit" type="button" hidden></button>
+  <div class="f-touch">
+    <div id="stick"><i></i></div>
+    <div><button class="btn" id="boost" type="button">Boost</button><button class="btn solid" id="fire" type="button">Fire</button></div>
+  </div>
+</div>
+
+<script src="data.js"></script>
+<script src="leetcode.js"></script>
+<script src="colleges.js"></script>
+<script src="space-shaders.js"></script>
+<script src="space.js"></script>
+<script src="app.js"></script>
+<script src="flight.js"></script>
+</body>
+</html>

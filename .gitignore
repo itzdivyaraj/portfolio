@@ -1,0 +1,14 @@
+# The guide stays on this Mac
+README.md
+# The edit page stays on this Mac too
+admin.html
+admin.css
+admin.js
+Open website.command
+Publish changes.command
+# Has a phone number in it, so it stays on this Mac
+Divya_Raj_Resume_Nov26.pdf
+.DS_Store
+*.part
+__pycache__/
+.vercel

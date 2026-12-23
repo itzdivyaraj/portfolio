@@ -1,0 +1,33 @@
+name: Update LeetCode numbers
+
+on:
+  schedule:
+    - cron: "17 1 * * *" # every day, about 6:47 in the morning in India
+  workflow_dispatch: # adds a "Run workflow" button
+
+permissions:
+  contents: write
+  pages: write
+
+concurrency: leetcode
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+      - run: python3 .github/leetcode.py
+      - name: Save the new numbers
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git add leetcode.js
+          if git diff --cached --quiet; then exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Update LeetCode numbers"
+          git pull --rebase
+          git push
+          # GitHub Pages doesn't rebuild for a job's own commits, so ask it to. Does nothing on Vercel.
+          gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds" || true
